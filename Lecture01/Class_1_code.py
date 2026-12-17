@@ -1,13 +1,33 @@
-# FIN 488 - Lecture 1: a first look at real market data in Python
+# Empirical Finance - Lecture 1: a first look at real market data in Python
 # Data: daily stock data for 2025 (CRSP) for AAPL, MSFT, AMZN and SPY
 
 # load the packages (toolboxes) we need
 import pandas as pd                 # pandas: work with data tables
 import matplotlib.pyplot as plt     # matplotlib: make plots
+import os                           # os: check which files are in your folder
+import urllib.request               # urllib: download a file from a link
+
+# get the data: paste the Lecture 1 data link from Canvas between the quotes
+# (the link ends in dl=1). The file is downloaded only the first time you run this;
+# after that, the saved copy in your folder is used.
+data_link = ""
+
+# (do not change the lines below)
+data_file = "Lecture_1_data.parquet"
+if not os.path.exists(data_file):                           # only the first time
+    if not data_link:                                       # no link pasted yet
+        raise RuntimeError("STOP: paste the Lecture 1 data link from Canvas into data_link, "
+                           "save, and run again.")
+    urllib.request.urlretrieve(data_link, data_file)
 
 # read the data into a table called df (short for "data frame")
-# change the path to wherever you saved the file on your computer
-df = pd.read_parquet(r"D:\Teaching\Lectures\Lecture 1\DATA\Lecture_1_data.parquet")
+try:
+    df = pd.read_parquet(data_file)
+except Exception:
+    os.remove(data_file)                                    # delete the bad download
+    raise RuntimeError("STOP: the data did not download. Copy the Lecture 1 data link from "
+                       "Canvas again (it must end in dl=1), paste it between the quotes, "
+                       "save, and run again.")
 
 # look at the data: one row per stock per day
 df
