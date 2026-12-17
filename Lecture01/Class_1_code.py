@@ -4,18 +4,10 @@
 # load the packages (toolboxes) we need
 import pandas as pd                 # pandas: work with data tables
 import matplotlib.pyplot as plt     # matplotlib: make plots
-import os                           # os: check which files are in your folder
-import urllib.request               # urllib: download a file from a link
-
-# get the data: paste the Lecture 1 data link from Canvas between the quotes
-# (the link ends in dl=1). The file is downloaded only the first time you run this;
-# after that, the saved copy in your folder is used.
-data_link = ""
-if not os.path.exists("Lecture_1_data.parquet"):              # only the first time
-    urllib.request.urlretrieve(data_link, "Lecture_1_data.parquet")
 
 # read the data into a table called df (short for "data frame")
-df = pd.read_parquet("Lecture_1_data.parquet")
+# change the path to wherever you saved the file on your computer
+df = pd.read_parquet(r"D:\Teaching\Lectures\Lecture 1\DATA\Lecture_1_data.parquet")
 
 # look at the data: one row per stock per day
 df
